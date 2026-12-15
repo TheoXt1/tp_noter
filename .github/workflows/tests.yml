@@ -1,0 +1,25 @@
+﻿name: Tests Unitaires PHP
+
+on:
+  push:
+    branches:
+      - uc-formulaire
+
+jobs:
+  phpunit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperation du code
+        uses: actions/checkout@v4
+
+      - name: Configuration de PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Installation des dependances
+        run: composer install --no-progress --prefer-dist
+
+      - name: Lancement des tests unitaires
+        run: ./vendor/bin/phpunit tp_noter/test
